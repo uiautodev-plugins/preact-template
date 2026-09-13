@@ -46,6 +46,10 @@ AI 会读取 `plugin-runtime.d.ts` 中的平台 API 类型，自动完成开发�
 ├── plugin.json          # 插件元信息（名称、版本、描述）
 ├── app.tsx              # 插件逻辑入口（开发这个文件）
 ├── index.html           # 插件 UI 入口
+├── styles.css           # Tailwind 样式源文件
+├── tailwind.config.js   # Tailwind 配置（含 darkMode: 'class'）
+├── app.js               # 编译产物（由 app.tsx 打包）
+├── app.css              # 编译产物（由 styles.css 生成）
 ├── plugin-runtime.d.ts  # 平台 API 类型定义
 └── CLAUDE.md            # AI 开发指引（Claude Code 自动读取）
 ```
@@ -72,14 +76,27 @@ console.log($u.plugin.name);
 ## 开发命令
 
 ```bash
-npm run dev          # 开发模式，监听 app.tsx 变化自动编译
-npm run build        # 编译为 app.js
+npm run dev          # 开发模式，同时监听 app.tsx 与 styles.css 自动编译
+npm run build        # 编译为 app.js 和 app.css
+npm run build:css    # 仅重新生成 app.css
+npm run format       # 使用 prettier 格式化代码
 npm run fetch-types  # 拉取最新类型定义（需 uiauto.dev 运行中）
 ```
+
+## 代码规范
+
+项目使用 [pre-commit](https://pre-commit.com/) 在提交前自动运行 prettier 格式化。首次克隆后执行一次：
+
+```bash
+pre-commit install
+```
+
+之后每次 `git commit` 都会自动格式化改动文件（构建产物 `app.js`、`app.css` 已在 `.prettierignore` 中排除）。
 
 ## 技术栈
 
 - **Preact** — 轻量 UI 框架
 - **TypeScript** — 类型安全
-- **Tailwind CSS** — 通过 CDN 引入，直接在 class 中使用
+- **Tailwind CSS** — v3，由 `tailwindcss` CLI 编译 `styles.css` 生成 `app.css`。`darkMode: 'class'` 跟随 `html.dark`，默认颜色用语义化 CSS 变量（`background`/`foreground`/`primary`）自动切换明暗
+- **lucide-preact** — 图标库
 - **esbuild** — 快速编译打包

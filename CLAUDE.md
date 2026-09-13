@@ -27,10 +27,12 @@ npm run fetch-types  # 拉取 plugin-runtime.d.ts 类型定义
 
 ## 常用命令
 
-| 命令                  | 说明                                |
-| --------------------- | ----------------------------------- |
-| `npm run dev`         | 开发模式，监听 app.tsx 变化自动编译 |
-| `npm run build`       | 将 app.tsx 编译为 app.js            |
-| `npm run fetch-types` | 从运行时拉取类型定义文件            |
+| 命令                  | 说明                                     |
+| --------------------- | ---------------------------------------- |
+| `npm run dev`         | 开发模式，同时监听 app.tsx 与 styles.css |
+| `npm run build`       | 将 app.tsx 编译为 app.js，并生成 app.css |
+| `npm run build:css`   | 仅重新生成 app.css                       |
+| `npm run format`      | 使用 prettier 格式化代码                 |
+| `npm run fetch-types` | 从运行时拉取类型定义文件                 |
 
 > 需要先确保 node_modules 存在，否则先 `npm install`。

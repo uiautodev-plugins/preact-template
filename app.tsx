@@ -1,6 +1,7 @@
 /// <reference path="./plugin-runtime.d.ts" />
 import { render } from 'preact';
 import { useState, useCallback } from 'preact/hooks';
+import { Home } from 'lucide-preact';
 
 async function shell(cmd: string): Promise<string> {
   const result = await $u.shell(cmd);
@@ -18,7 +19,7 @@ function Button({
 }) {
   return (
     <button
-      class="inline-flex items-center justify-center gap-1 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
+      class="inline-flex items-center justify-center gap-1 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
       onClick={onClick}
       disabled={disabled}
     >
@@ -40,11 +41,10 @@ function App() {
   }, []);
 
   return (
-    <div class="p-2">
-      <Button onClick={goHome} disabled={loading}>
-        {loading ? 'Going...' : 'Home'}
-      </Button>
-    </div>
+    <Button onClick={goHome} disabled={loading}>
+      <Home size={14} />
+      {loading ? 'Going...' : 'Home'}
+    </Button>
   );
 }
 

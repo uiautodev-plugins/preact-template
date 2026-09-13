@@ -1,6 +1,6 @@
 {
   "$schema": "http://localhost:33299/plugin.schema.json",
-  "name": "Template Plugin",
+  "name": "preact-template",
   "version": "1.0.0",
   "description": "A uiautodev plugin template with Preact and Tailwind CSS",
   "homepage": "",
