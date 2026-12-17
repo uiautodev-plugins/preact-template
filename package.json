@@ -6,6 +6,7 @@
     "dev:css": "tailwindcss -i styles.css -o app.css --watch",
     "dev": "npm run dev:css & esbuild app.tsx --bundle --outfile=app.js --jsx=automatic --jsx-import-source=preact --watch",
     "build": "npm run build:css && esbuild app.tsx --bundle --outfile=app.js --jsx=automatic --jsx-import-source=preact",
+    "package": "npm run build && node scripts/package.mjs",
     "format": "prettier --write ."
   },
   "devDependencies": {

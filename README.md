@@ -79,6 +79,7 @@ console.log($u.plugin.name);
 npm run dev          # 开发模式，同时监听 app.tsx 与 styles.css 自动编译
 npm run build        # 编译为 app.js 和 app.css
 npm run build:css    # 仅重新生成 app.css
+npm run package      # 构建并打包为 dist/<id>-<version>.zip，可直接上传插件市场
 npm run format       # 使用 prettier 格式化代码
 npm run fetch-types  # 拉取最新类型定义（需 uiauto.dev 运行中）
 ```
