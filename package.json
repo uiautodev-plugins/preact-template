@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "fetch-types": "curl -s http://localhost:33299/plugin-runtime.d.ts -o plugin-runtime.d.ts",
+    "fetch-types": "curl -sf http://localhost:44944/plugin-runtime.d.ts -o plugin-runtime.d.ts || curl -sf http://localhost:33299/plugin-runtime.d.ts -o plugin-runtime.d.ts",
     "build:css": "tailwindcss -i styles.css -o app.css --minify",
     "dev:css": "tailwindcss -i styles.css -o app.css --watch",
     "dev": "npm run dev:css & esbuild app.tsx --bundle --outfile=app.js --jsx=automatic --jsx-import-source=preact --watch",

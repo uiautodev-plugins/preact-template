@@ -19,7 +19,7 @@ npm install
 
 ### 3. 用 AI 开发插件
 
-本项目内置了 `CLAUDE.md`，Claude Code 会自动读取其中的开发指引。
+本项目内置了 `AGENTS.md`，AI 编码工具会自动读取其中的开发指引。
 
 ```bash
 # 在项目目录下启动 Claude Code
@@ -51,7 +51,7 @@ AI 会读取 `plugin-runtime.d.ts` 中的平台 API 类型，自动完成开发�
 ├── app.js               # 编译产物（由 app.tsx 打包）
 ├── app.css              # 编译产物（由 styles.css 生成）
 ├── plugin-runtime.d.ts  # 平台 API 类型定义
-└── CLAUDE.md            # AI 开发指引（Claude Code 自动读取）
+└── AGENTS.md            # AI 开发指引（AI 编码工具自动读取）
 ```
 
 ## 可用 API
