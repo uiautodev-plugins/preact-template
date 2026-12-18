@@ -37,3 +37,11 @@ npm run fetch-types  # 拉取 plugin-runtime.d.ts 类型定义
 | `npm run fetch-types` | 从运行时拉取类型定义文件                 |
 
 > 需要先确保 node_modules 存在，否则先 `npm install`。
+
+## 调试
+
+```bash
+npx uiautodev run -plugin-dir <插件目录>
+```
+
+启动后，用 Playwright 打开 http://localhost:33299/device/d-demo 即可调试插件（`d-demo` 为内置演示设备）。
